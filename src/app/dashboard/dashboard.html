@@ -1,0 +1,12 @@
+<ng-content></ng-content>
+<div>
+    <p>Items Needing Restock:<strong>{{restockSummary().totalItems}}</strong></p>
+</div>
+<ul>
+    @for (item of inventory(); track item.id) {
+    <li>{{item.id}}</li>
+    }
+    @empty {
+        <span>No Inventory Found</span>
+    }
+    </ul>

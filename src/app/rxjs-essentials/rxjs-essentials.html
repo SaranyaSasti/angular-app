@@ -1,0 +1,56 @@
+<p>SwitchMap</p>
+<div>
+    <input [formControl]="searchControl" placeholder="Search Products..." />
+    <ul>
+        @for (product of products(); track product.id) {
+        <li>{{ product.name }} - \${{ product.price }}</li>
+        }@empty {
+        <li>No products found or search is empty.</li>
+        }
+    </ul>
+</div>
+
+<p>MergeMap</p>
+<div>
+    <h3>Parallel Product container(MergeMap)</h3>
+    <div class="buttons">
+        <button (click)="loadProduct('101')">Fetch Product #101</button>
+        <button (click)="loadProduct('102')">Fetch Product #102</button>
+        <button (click)="loadProduct('103')">Fetch Product #103</button>
+    </div>
+    <h4>Loaded Products:</h4>
+    <ul>
+        @for (item of loadedProducts(); track item.id) {
+        <li><strong>{{ item.name }}</strong> - \${{ item.price }}</li>
+        } @empty {
+        <li>No products loaded yet. Click buttons in parallel to test!</li>
+        }
+    </ul>
+</div>
+
+<p>ConcatMap</p>
+<div>
+    <h3>Sequential Queue for Save(ConcatMap)</h3>
+    <div>
+        <button (click)="queueSave('item1')">Save Item A</button>
+        <button (click)="queueSave('item2')">Save Item B</button>
+        <button (click)="queueSave('item3')">Save Item C</button>
+    </div>
+    <h4>Activity Log:</h4>
+    <ul>
+        @for (log of saveLogs(); track log.timestamp) {
+        <li>[{{ log.timestamp }}] <strong>{{ log.itemId }}</strong> - {{ log.status }}</li>
+        } @empty {
+        <li>No actions processed yet. Click buttons fast to watch the queue work!</li>
+        }
+    </ul>
+</div>
+
+<p>ExhaustMap</p>
+<div>
+    <h3>Spam-Protected Action (exhaustMap)</h3>
+    <button [disabled]="isProcessing()" (click)="submitPayment()">
+        {{ isProcessing() ? 'Processing Payment...' : 'Pay Now' }}
+    </button>
+    <p class="status-msg">Status: <strong>{{ statusMessage() }}</strong></p>
+</div>

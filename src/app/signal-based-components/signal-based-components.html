@@ -1,0 +1,11 @@
+<div>
+    <input type="text" placeholder="search" (input)="updateQuery($event)" />
+
+    @if(this.result().length){
+    <ul>@for (item of this.result(); track item.id) {
+        <li>{{item.name}}</li>}
+    </ul>
+    }@else {
+    <p>No result found</p>
+    }
+</div>
